@@ -474,11 +474,11 @@ async function taskAction(s: any, sid: string, action: string, ids: string[]) {
 // ── message listener ───────────────────────────────────────────────────────
 
 console.log("[BG] Setting up message listener");
-if (typeof chrome !== "undefined" && chrome?.runtime) {
+try {
   chrome.runtime.onMessage.addListener((msg: any, _sender: any, sendResponse: any) => {
-  try {
-    dbg("INFO", "Message received", msg.type);
-    console.log("[BG] Message type:", msg.type, "Keys:", Object.keys(msg));
+    try {
+      dbg("INFO", "Message received", msg.type);
+      console.log("[BG] Message type:", msg.type, "Keys:", Object.keys(msg));
 
     if (msg.type === "SEND_MAGNET") {
       sendMagnet(msg.url, msg.nasId)
@@ -593,11 +593,13 @@ if (typeof chrome !== "undefined" && chrome?.runtime) {
     if (msg.type === "GET_LOG") {
       sendResponse({ log: [...debugLog] });
     }
-  } catch (err: any) {
-    dbg("ERROR", "Message listener error", err.message);
-    sendResponse({ ok: false, error: err.message, log: [...debugLog] });
-  }
+    } catch (err: any) {
+      dbg("ERROR", "Message listener error", err.message);
+      sendResponse({ ok: false, error: err.message, log: [...debugLog] });
+    }
   });
+} catch (e) {
+  console.log("[BG] Message listener setup failed (expected during build):", e);
 }
 
 // WXT requires a default export
