@@ -21,7 +21,7 @@ export default defineConfig({
     name: "NAS Download helper",
     description: "Intercepts magnet links and sends them to Synology Download Station.",
     version: "1.1.0",
-    permissions: ["storage", "notifications", "tabs"],
+    permissions: ["storage", "notifications", "tabs", "alarms"],
     host_permissions: ["<all_urls>"],
     content_scripts: [
       {

@@ -8,6 +8,18 @@ setInterval(() => {
   console.log("[BG] Keep-alive tick");
 }, 30000);
 
+// Also use alarms for more reliable keep-alive in MV3
+try {
+  chrome.alarms.create("keep-alive", { periodInMinutes: 0.5 });
+  chrome.alarms.onAlarm.addListener((alarm) => {
+    if (alarm.name === "keep-alive") {
+      console.log("[BG] Alarm keep-alive tick");
+    }
+  });
+} catch (e) {
+  console.log("[BG] Alarms setup failed (expected during build)");
+}
+
 const DEFAULT_NAS_SYNOLOGY = {
   host: "192.168.0.1",
   port: "5000",
@@ -602,5 +614,4 @@ try {
   console.log("[BG] Message listener setup failed (expected during build):", e);
 }
 
-// WXT requires a default export
 export default {};
