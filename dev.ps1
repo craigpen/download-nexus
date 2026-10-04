@@ -40,6 +40,7 @@ $Apps = @{
     "golf"        = @{ Dir = "$RootDir\golf-autopilot"; Url = "http://golf.localhost"; Port = "3702"; Desc = "Golf Autopilot" }
     "icarus"      = @{ Dir = "$RootDir\icarus-architect"; Url = "http://icarus.localhost"; Port = "3703"; Desc = "Icarus Architect 3D" }
     "downloads"   = @{ Dir = "$RootDir\download-nexus"; Url = "http://deluge.localhost"; Port = "8112"; Desc = "Download Harness" }
+    "eh"          = @{ Dir = "$RootDir\event-horizon"; Url = "http://event-horizon.localhost"; Port = "3705"; Desc = "Event Horizon Personal OS" }
 }
 
 # Map folder names to app keys
@@ -53,6 +54,7 @@ $FolderMap = @{
     "golf-autopilot"        = "golf"
     "icarus-architect"      = "icarus"
     "download-nexus"        = "downloads"
+    "event-horizon"         = "eh"
 }
 
 # Infer app if not provided
